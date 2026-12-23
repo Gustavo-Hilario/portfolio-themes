@@ -1,0 +1,25 @@
+<!-- wp:template-part {"slug":"header","tagName":"header"} /-->
+
+<!-- wp:group {"tagName":"main","anchor":"page","className":"leaf leaf--wide","layout":{"type":"default"}} -->
+<main class="wp-block-group leaf leaf--wide" id="page"><!-- wp:query-title {"type":"archive"} /-->
+
+<!-- wp:query {"query":{"inherit":true},"className":"contents"} -->
+<div class="wp-block-query contents"><!-- wp:post-template -->
+<!-- wp:post-title {"level":2,"isLink":true} /-->
+<!-- wp:post-date {"fontSize":"small"} /-->
+<!-- /wp:post-template -->
+
+<!-- wp:query-pagination -->
+<!-- wp:query-pagination-previous /-->
+<!-- wp:query-pagination-next /-->
+<!-- /wp:query-pagination -->
+
+<!-- wp:query-no-results -->
+<!-- wp:paragraph -->
+<p>Nothing published yet.</p>
+<!-- /wp:paragraph -->
+<!-- /wp:query-no-results --></div>
+<!-- /wp:query --></main>
+<!-- /wp:group -->
+
+<!-- wp:template-part {"slug":"footer","tagName":"footer"} /-->

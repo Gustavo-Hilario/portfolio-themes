@@ -1,0 +1,30 @@
+<!-- wp:template-part {"slug":"header","tagName":"header"} /-->
+
+<!-- wp:group {"tagName":"main","anchor":"page","className":"front","style":{"spacing":{"blockGap":"0"}},"layout":{"type":"default"}} -->
+<main class="wp-block-group front" id="page"><!-- wp:stillwater/hero /-->
+
+<!-- wp:stillwater/coffee /-->
+
+<!-- wp:stillwater/projects /-->
+
+<!-- wp:group {"tagName":"section","anchor":"writing","className":"contents","layout":{"type":"default"}} -->
+<section class="wp-block-group contents" id="writing"><!-- wp:stillwater/title {"text":"Writing","level":"h2"} /-->
+
+<!-- wp:query {"query":{"perPage":3,"postType":"post","order":"desc","orderBy":"date","inherit":false},"className":"entries"} -->
+<div class="wp-block-query entries"><!-- wp:post-template -->
+<!-- wp:post-title {"level":3,"isLink":true} /-->
+<!-- wp:post-date {"fontSize":"small"} /-->
+<!-- /wp:post-template -->
+
+<!-- wp:query-no-results -->
+<!-- wp:paragraph -->
+<p>Nothing published yet.</p>
+<!-- /wp:paragraph -->
+<!-- /wp:query-no-results --></div>
+<!-- /wp:query --></section>
+<!-- /wp:group -->
+
+<!-- wp:stillwater/guitar /--></main>
+<!-- /wp:group -->
+
+<!-- wp:template-part {"slug":"footer","tagName":"footer"} /-->

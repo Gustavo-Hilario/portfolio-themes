@@ -1,0 +1,101 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"settings": {
+		"appearanceTools": true,
+		"useRootPaddingAwareAlignments": true,
+		"color": {
+			"defaultPalette": false,
+			"defaultGradients": false,
+			"defaultDuotone": false,
+			"palette": [
+				{ "slug": "night", "name": "Night", "color": "#2a1a52" },
+				{ "slug": "ipe", "name": "Ipê", "color": "#ffc21a" },
+				{ "slug": "petal", "name": "Petal", "color": "#fff0b8" },
+				{ "slug": "earth", "name": "Red earth", "color": "#8a2716" },
+				{ "slug": "buriti", "name": "Buriti", "color": "#1d4d43" },
+				{ "slug": "dusk", "name": "Dusk", "color": "#66307a" }
+			]
+		},
+		"layout": { "contentSize": "38rem", "wideSize": "68rem" },
+		"typography": {
+			"defaultFontSizes": false,
+			"fluid": true,
+			"fontFamilies": [
+				{
+					"slug": "alegreya",
+					"name": "Alegreya",
+					"fontFamily": "Alegreya, Georgia, serif",
+					"fontFace": [
+						{
+							"fontFamily": "Alegreya",
+							"fontWeight": "400 800",
+							"fontStyle": "normal",
+							"fontDisplay": "swap",
+							"src": [ "file:./assets/fonts/alegreya.woff2" ]
+						}
+					]
+				},
+				{
+					"slug": "alegreya-sans",
+					"name": "Alegreya Sans",
+					"fontFamily": "'Alegreya Sans', 'Gill Sans', sans-serif",
+					"fontFace": [
+						{
+							"fontFamily": "Alegreya Sans",
+							"fontWeight": "500",
+							"fontStyle": "normal",
+							"fontDisplay": "swap",
+							"src": [ "file:./assets/fonts/alegreya-sans.woff2" ]
+						},
+						{
+							"fontFamily": "Alegreya Sans",
+							"fontWeight": "700",
+							"fontStyle": "normal",
+							"fontDisplay": "swap",
+							"src": [ "file:./assets/fonts/alegreya-sans-bold.woff2" ]
+						}
+					]
+				}
+			],
+			"fontSizes": [
+				{ "slug": "small", "name": "Small", "size": "1.0625rem", "fluid": false },
+				{ "slug": "medium", "name": "Body", "size": "1.25rem", "fluid": { "min": "1.1875rem", "max": "1.25rem" } },
+				{ "slug": "large", "name": "Lead", "size": "1.625rem", "fluid": { "min": "1.4375rem", "max": "1.625rem" } },
+				{ "slug": "x-large", "name": "Heading", "size": "2.125rem", "fluid": { "min": "1.75rem", "max": "2.125rem" } },
+				{ "slug": "xx-large", "name": "Title", "size": "3.75rem", "fluid": { "min": "2.375rem", "max": "3.75rem" } }
+			]
+		},
+		"spacing": {
+			"units": [ "rem", "px", "%", "vw", "svh" ]
+		}
+	},
+	"styles": {
+		"color": { "background": "var:preset|color|night", "text": "var:preset|color|petal" },
+		"spacing": {
+			"padding": { "left": "clamp(1.25rem, 5vw, 4.5rem)", "right": "clamp(1.25rem, 5vw, 4.5rem)" },
+			"blockGap": "1.35rem"
+		},
+		"typography": {
+			"fontFamily": "var:preset|font-family|alegreya",
+			"fontSize": "var:preset|font-size|medium",
+			"lineHeight": "1.6"
+		},
+		"elements": {
+			"link": {
+				"color": { "text": "var:preset|color|ipe" },
+				":hover": { "color": { "text": "var:preset|color|petal" } }
+			},
+			"heading": {
+				"typography": { "fontWeight": "700", "lineHeight": "1.15" }
+			},
+			"h1": { "typography": { "fontSize": "var:preset|font-size|xx-large" } },
+			"h2": { "typography": { "fontSize": "var:preset|font-size|x-large" } },
+			"h3": { "typography": { "fontSize": "var:preset|font-size|large" } }
+		}
+	},
+	"templateParts": [
+		{ "name": "header", "title": "Header", "area": "header" },
+		{ "name": "footer", "title": "Footer", "area": "footer" }
+	]
+}

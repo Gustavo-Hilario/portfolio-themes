@@ -1,0 +1,38 @@
+<!-- wp:template-part {"slug":"header","tagName":"header"} /-->
+
+<!-- wp:group {"tagName":"main","anchor":"page","className":"front","style":{"spacing":{"blockGap":"0"}},"layout":{"type":"default"}} -->
+<main class="wp-block-group front" id="page"><!-- wp:cerrado/scene /-->
+
+<!-- wp:cerrado/projects /-->
+
+<!-- wp:group {"anchor":"writing","className":"shelf","layout":{"type":"default"}} -->
+<div class="wp-block-group shelf" id="writing"><!-- wp:cerrado/title {"text":"Writing","level":"h2"} /-->
+
+<!-- wp:query {"query":{"perPage":3,"postType":"post","order":"desc","orderBy":"date","inherit":false},"className":"contents"} -->
+<div class="wp-block-query contents"><!-- wp:post-template -->
+<!-- wp:post-title {"level":3,"isLink":true} /-->
+<!-- wp:post-date {"fontSize":"small"} /-->
+<!-- /wp:post-template -->
+
+<!-- wp:query-no-results -->
+<!-- wp:paragraph -->
+<p>Nothing published yet.</p>
+<!-- /wp:paragraph -->
+<!-- /wp:query-no-results --></div>
+<!-- /wp:query --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"anchor":"about","className":"goodbye","layout":{"type":"default"}} -->
+<div class="wp-block-group goodbye" id="about"><!-- wp:cerrado/title {"text":"Bão?","level":"h2"} /-->
+
+<!-- wp:paragraph -->
+<p>In Goiás, “bão?” is how you say hi. It asks if you are doing well, so tell me.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"goodbye__links"} -->
+<p class="goodbye__links"><a href="/about/">About me</a> <a href="/about/#cv">My CV</a> <a href="https://github.com/Gustavo-Hilario">GitHub</a></p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group --></main>
+<!-- /wp:group -->
+
+<!-- wp:template-part {"slug":"footer","tagName":"footer"} /-->

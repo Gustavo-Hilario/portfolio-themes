@@ -1,0 +1,62 @@
+/* The painted scenes, the paint between pages, and the buttons for sound and movement. */
+
+/* Scenes ----------------------------------------------------------------- */
+
+.scene { position: relative; overflow: clip; }
+.water { display: block; width: 100%; height: 100%; } .water.is-still { visibility: hidden; }
+/* The finished painting, for browsers that can't run the live one, and for scenes that are far away. */
+.plain { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 100% 100%; mask: linear-gradient(#000 calc(100% - 5rem), #0000); }
+.has-scripts .water:not(.is-still) + .plain { visibility: hidden; }
+/* A script has worked out where the picture goes, so the finished one lies exactly under the live one. */
+.is-placed > .plain { inset: auto; left: var(--x); top: var(--y); width: var(--w); height: var(--h); object-fit: fill; mask: linear-gradient(#0000 var(--fade-from), #000 var(--fade-to)), linear-gradient(#000 calc(var(--end) - var(--soft-end)), #0000 var(--end)), linear-gradient(90deg, #0000, #000 var(--soft-start)); mask-composite: intersect; }
+
+.hero .scene { position: absolute; inset: 0; }
+.coffee .scene { aspect-ratio: 1500 / 1100; } .coffee .plain { mask: none; }
+.chapter > .scene, .guitar > .scene { position: sticky; top: 0; height: 100svh; min-height: 38rem; }
+
+.page-art { position: relative; height: clamp(30rem, max(70svh, 42vw), 90svh); } .page-art .scene { height: 100%; }
+.page-art--coffee { height: clamp(20rem, 58svh, 36rem); } .page-art--coffee .plain { object-fit: contain; object-position: 50% 100%; }
+/* The walk is as long as the list that lies on it. On phones it is a strip above the list. */
+.page-art--walk { height: auto; } .page-art--walk .plain { object-position: 50% 0; }
+.page-art--brook { height: clamp(11rem, 18vw, 15rem); } .page-art--brook .plain { object-position: 50% 100%; }
+
+/* On phones, Try it opens under the river. The kingfisher's strip of river slides back in for its dive. */
+@media (max-width: 52rem) {
+  .hero .plain { top: auto; height: 56%; object-position: 76% 100%; } .chapter .plain { object-position: 62% 100%; } .hero .is-placed > .plain { top: var(--y); height: var(--h); }
+  .chapter > .scene, .guitar > .scene { position: relative; height: 62svh; min-height: 26rem; }
+  .page-art--walk { height: min(133.33vw, 36rem); }
+  .chapter:has(.try:not([hidden])) > .scene--bend { position: sticky; top: calc(-1 * max(26rem, 62svh) - 2rem); transition: top 0.5s ease-out; z-index: 2; background: linear-gradient(var(--paper) calc(100% - 1.5rem), #eef3f300); }
+  .is-fishing .chapter:has(.try:not([hidden])) > .scene--bend { top: -17svh; }
+}
+
+/* Sound and movement ----------------------------------------------------- */
+
+.controls { position: fixed; right: 1rem; bottom: 1rem; z-index: 4; display: flex; background: #eef3f3e6; border-radius: 1.2rem 0.9rem 1.3rem 0.8rem; box-shadow: 0 2px 14px #1c4f5c2e; } .controls button { min-height: 2.75rem; padding: 0.5rem 1rem; border: 0; background: none; font: 600 1.0625rem/1.2 var(--label); color: var(--pool); border-radius: inherit; } .controls button:hover { text-decoration: underline var(--gold) 3px; text-underline-offset: 0.3em; }
+.controls svg { display: none; width: 1.5rem; height: 1.5rem; fill: none; stroke: currentcolor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; } .controls [aria-pressed='true'], .controls .is-on { color: var(--paper); background: var(--pool); }
+html:not(.has-scripts) .controls { display: none; }
+@media (max-width: 70rem) {
+  .controls { transition: translate 0.35s, opacity 0.35s; } .controls button { display: grid; place-items: center; min-width: 2.75rem; padding: 0.5rem; } .controls svg { display: block; } .controls span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  /* Out of the way while reading down; back when scrolling up or using the keyboard. */
+  .is-reading .controls:not(:focus-within) { translate: 0 5rem; opacity: 0; }
+}
+
+/* From page to page ------------------------------------------------------ */
+
+.flood { position: fixed; inset: 0; z-index: 8; width: 100%; height: 100%; pointer-events: none; } .flood[hidden] { display: none; }
+
+@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
+
+@property --dry { syntax: '<percentage>'; inherits: false; initial-value: 0%; }
+::view-transition { background: none; pointer-events: none; }
+::view-transition-group(root), ::view-transition-image-pair(root) { animation: none; }
+/* The still of the old page lies on top. The new page under it is always live. */
+[data-travel]::view-transition-old(root) { z-index: 1; opacity: 1; mix-blend-mode: normal; animation: travel-hold 4s linear both; }
+[data-travel]::view-transition-new(root) { opacity: 1; mix-blend-mode: normal; animation: none; }
+[data-travel='back']::view-transition-old(root) { animation: travel-fade 0.16s linear both; }
+/* A circle grows from where the page dries first. Four more start as its edge reaches them, which makes the edge uneven. */
+[data-travel^='dry']::view-transition-old(root) { --x: var(--dry-x, 30vw); --y: var(--dry-y, 100vh); animation: travel-dry 1.15s cubic-bezier(0.3, 0.45, 0.6, 1) both; mask-composite: intersect;
+  mask-image: radial-gradient(farthest-corner at var(--x) var(--y), #0000 calc(var(--dry) - 9%), #000 var(--dry)), radial-gradient(60vw 45vh at calc(var(--x) + 22vw) calc(var(--y) - 16vh), #0000 calc(var(--dry) * 1.2 - 33%), #000 calc(var(--dry) * 1.2 - 22%)), radial-gradient(45vw 60vh at calc(var(--x) - 6vw) calc(var(--y) - 34vh), #0000 calc(var(--dry) * 1.2 - 34%), #000 calc(var(--dry) * 1.2 - 22%)), radial-gradient(45vw 45vh at calc(var(--x) + 46vw) calc(var(--y) - 6vh), #0000 calc(var(--dry) * 1.3 - 68%), #000 calc(var(--dry) * 1.3 - 52%)), radial-gradient(60vw 45vh at calc(var(--x) + 32vw) calc(var(--y) - 46vh), #0000 calc(var(--dry) * 1.3 - 66%), #000 calc(var(--dry) * 1.3 - 52%)); }
+[data-travel='dry-short']::view-transition-old(root) { animation-duration: 0.65s; }
+@keyframes travel-hold { from { outline-color: #0000; } to { outline-color: #0001; } }
+@keyframes travel-fade { to { opacity: 0; } }
+@keyframes travel-dry { from { --dry: 0%; } to { --dry: 112%; } }

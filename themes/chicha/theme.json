@@ -1,0 +1,96 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"settings": {
+		"appearanceTools": true,
+		"useRootPaddingAwareAlignments": true,
+		"color": {
+			"defaultPalette": false,
+			"defaultGradients": false,
+			"defaultDuotone": false,
+			"palette": [
+				{ "slug": "ink", "name": "Ink", "color": "#000000" },
+				{ "slug": "paper", "name": "Newsprint", "color": "#e8eae6" },
+				{ "slug": "pink", "name": "Pink", "color": "#ff2d8e" },
+				{ "slug": "yellow", "name": "Yellow", "color": "#ffe600" },
+				{ "slug": "green", "name": "Green", "color": "#00d97e" },
+				{ "slug": "orange", "name": "Orange", "color": "#ff6a13" },
+				{ "slug": "berry", "name": "Berry (links on newsprint)", "color": "#b80058" }
+			]
+		},
+		"layout": { "contentSize": "42rem", "wideSize": "76rem" },
+		"typography": {
+			"defaultFontSizes": false,
+			"fluid": true,
+			"fontFamilies": [
+				{
+					"slug": "archivo",
+					"name": "Archivo",
+					"fontFamily": "Archivo, 'Helvetica Neue', Arial, sans-serif",
+					"fontFace": [
+						{
+							"fontFamily": "Archivo",
+							"fontWeight": "100 900",
+							"fontStretch": "62% 125%",
+							"fontStyle": "normal",
+							"fontDisplay": "swap",
+							"src": [ "file:./assets/fonts/archivo-latin.woff2" ]
+						}
+					]
+				},
+				{
+					"slug": "chango",
+					"name": "Chango",
+					"fontFamily": "Chango, 'Arial Black', sans-serif",
+					"fontFace": [
+						{
+							"fontFamily": "Chango",
+							"fontWeight": "400",
+							"fontStyle": "normal",
+							"fontDisplay": "swap",
+							"src": [ "file:./assets/fonts/chango-latin.woff2" ]
+						}
+					]
+				}
+			],
+			"fontSizes": [
+				{ "slug": "small", "name": "Small", "size": "0.9375rem", "fluid": false },
+				{ "slug": "medium", "name": "Body", "size": "1.125rem", "fluid": false },
+				{ "slug": "large", "name": "Lead", "size": "1.5rem", "fluid": { "min": "1.3125rem", "max": "1.5rem" } },
+				{ "slug": "x-large", "name": "Heading", "size": "2.25rem", "fluid": { "min": "1.75rem", "max": "2.25rem" } },
+				{ "slug": "xx-large", "name": "Poster line", "size": "3.5rem", "fluid": { "min": "2.125rem", "max": "3.5rem" } }
+			]
+		},
+		"spacing": {
+			"units": [ "rem", "px", "%", "vw", "svh" ]
+		}
+	},
+	"styles": {
+		"color": { "background": "var:preset|color|paper", "text": "var:preset|color|ink" },
+		"spacing": {
+			"padding": { "left": "clamp(1.125rem, 4vw, 3.5rem)", "right": "clamp(1.125rem, 4vw, 3.5rem)" },
+			"blockGap": "1.25rem"
+		},
+		"typography": {
+			"fontFamily": "var:preset|font-family|archivo",
+			"fontSize": "var:preset|font-size|medium",
+			"lineHeight": "1.55"
+		},
+		"elements": {
+			"link": {
+				"color": { "text": "var:preset|color|berry" },
+				":hover": { "color": { "text": "var:preset|color|ink" } }
+			},
+			"heading": {
+				"typography": { "fontWeight": "800", "lineHeight": "1.1", "letterSpacing": "-0.01em" }
+			},
+			"h1": { "typography": { "fontSize": "var:preset|font-size|xx-large" } },
+			"h2": { "typography": { "fontSize": "var:preset|font-size|x-large" } },
+			"h3": { "typography": { "fontSize": "var:preset|font-size|large" } }
+		}
+	},
+	"templateParts": [
+		{ "name": "header", "title": "Header", "area": "header" },
+		{ "name": "footer", "title": "Footer", "area": "footer" }
+	]
+}

@@ -1,0 +1,107 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"settings": {
+		"appearanceTools": true,
+		"useRootPaddingAwareAlignments": false,
+		"color": {
+			"defaultPalette": false,
+			"defaultGradients": false,
+			"defaultDuotone": false,
+			"palette": [
+				{ "slug": "paper", "name": "Paper", "color": "#eef3f3" },
+				{ "slug": "mist", "name": "Mist", "color": "#b9cfd6" },
+				{ "slug": "moss", "name": "Moss", "color": "#7fa08a" },
+				{ "slug": "river", "name": "River", "color": "#3e7f7a" },
+				{ "slug": "pool", "name": "Deep pool", "color": "#1c4f5c" },
+				{ "slug": "ink", "name": "Graphite", "color": "#28343a" },
+				{ "slug": "stone", "name": "Wet stone", "color": "#566870" },
+				{ "slug": "gold", "name": "Morning gold", "color": "#e9b44c" }
+			]
+		},
+		"layout": { "contentSize": "37rem", "wideSize": "46rem" },
+		"typography": {
+			"defaultFontSizes": false,
+			"fluid": true,
+			"fontFamilies": [
+				{
+					"slug": "ysabeau",
+					"name": "Ysabeau",
+					"fontFamily": "Ysabeau, Optima, sans-serif",
+					"fontFace": [
+						{
+							"fontFamily": "Ysabeau",
+							"fontWeight": "1 1000",
+							"fontStyle": "normal",
+							"fontDisplay": "swap",
+							"src": [ "file:./assets/fonts/ysabeau.woff2" ]
+						}
+					]
+				},
+				{
+					"slug": "reading",
+					"name": "Reading",
+					"fontFamily": "'Iowan Old Style', Literata, Georgia, serif",
+					"fontFace": [
+						{
+							"fontFamily": "Literata",
+							"fontWeight": "400",
+							"fontStyle": "normal",
+							"fontDisplay": "swap",
+							"src": [ "file:./assets/fonts/literata.woff2" ]
+						},
+						{
+							"fontFamily": "Literata",
+							"fontWeight": "400",
+							"fontStyle": "italic",
+							"fontDisplay": "swap",
+							"src": [ "file:./assets/fonts/literata-italic.woff2" ]
+						},
+						{
+							"fontFamily": "Literata",
+							"fontWeight": "600",
+							"fontStyle": "normal",
+							"fontDisplay": "swap",
+							"src": [ "file:./assets/fonts/literata-semibold.woff2" ]
+						}
+					]
+				}
+			],
+			"fontSizes": [
+				{ "slug": "small", "name": "Small", "size": "1.0625rem", "fluid": false },
+				{ "slug": "medium", "name": "Body", "size": "1.1875rem", "fluid": false },
+				{ "slug": "large", "name": "Lead", "size": "1.5rem", "fluid": { "min": "1.3rem", "max": "1.5rem" } },
+				{ "slug": "x-large", "name": "Heading", "size": "1.9rem", "fluid": { "min": "1.7rem", "max": "1.9rem" } },
+				{ "slug": "xx-large", "name": "Title", "size": "4rem", "fluid": { "min": "2.4rem", "max": "4rem" } }
+			]
+		},
+		"spacing": {
+			"units": [ "rem", "px", "%", "vw", "svh" ]
+		}
+	},
+	"styles": {
+		"color": { "background": "var:preset|color|paper", "text": "var:preset|color|ink" },
+		"spacing": { "blockGap": "1.2rem" },
+		"typography": {
+			"fontFamily": "var:preset|font-family|reading",
+			"fontSize": "var:preset|font-size|medium",
+			"lineHeight": "1.62"
+		},
+		"elements": {
+			"link": {
+				"color": { "text": "var:preset|color|pool" }
+			},
+			"heading": {
+				"color": { "text": "var:preset|color|pool" },
+				"typography": { "fontFamily": "var:preset|font-family|ysabeau", "fontWeight": "500", "lineHeight": "1.2" }
+			},
+			"h1": { "typography": { "fontSize": "var:preset|font-size|xx-large" } },
+			"h2": { "typography": { "fontSize": "var:preset|font-size|x-large" } },
+			"h3": { "typography": { "fontSize": "var:preset|font-size|large" } }
+		}
+	},
+	"templateParts": [
+		{ "name": "header", "title": "Header", "area": "header" },
+		{ "name": "footer", "title": "Footer", "area": "footer" }
+	]
+}

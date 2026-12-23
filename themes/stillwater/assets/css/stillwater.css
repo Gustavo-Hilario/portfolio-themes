@@ -1,0 +1,392 @@
+/* Pages, titles, demos, tools and reading. The scenes and the animals have their own files. */
+
+@property --soak { syntax: "<percentage>"; inherits: true; initial-value: 0%; }
+
+:root {
+	--paper: #eef3f3;
+	--sheet: #fbfaf3;
+	--mist: #b9cfd6;
+	--river: #3e7f7a;
+	--pool: #1c4f5c;
+	--ink: #28343a;
+	--stone: #566870;
+	--gold: #e9b44c;
+	--edge: clamp(1.25rem, 5vw, 5rem);
+	--label: Ysabeau, Optima, sans-serif;
+	--read: "Iowan Old Style", Literata, Georgia, serif;
+	--mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+	--swatch: url(../scenes/swatch-text.webp);
+	color-scheme: light;
+}
+
+html { background: var(--paper); -webkit-text-size-adjust: 100%; }
+body { overflow-x: clip; background: var(--grain, none) var(--paper); }
+.wp-site-blocks { display: flex; flex-direction: column; min-height: 100svh; }
+.wp-site-blocks > * { margin-block: 0; }
+.wp-site-blocks > main { flex: 1 0 auto; width: 100%; box-sizing: border-box; }
+/* A page with a plugin's own template, such as a shop, has no drawing to make room for the header. */
+.wp-site-blocks > main:not(#page) { padding: 8.5rem var(--edge) 4rem; }
+
+a:where(:not(.wp-element-button)) { text-decoration: underline var(--gold) 2px; text-underline-offset: 0.28em; }
+a:where(:not(.wp-element-button)):hover { text-decoration-thickness: 4px; }
+button { font: inherit; color: inherit; cursor: pointer; }
+kbd, code { font: 0.9em var(--mono); }
+:focus-visible { outline: 3px solid var(--pool); outline-offset: 4px; box-shadow: 0 0 0 4px var(--gold); border-radius: 2px; }
+:where(main):focus-visible, [tabindex="-1"]:focus-visible { outline: 0; box-shadow: none; }
+[hidden] { display: none !important; }
+:where([role="listbox"]) { position: relative; }
+
+/* A button that needs scripts goes when there are none. The case study has the rest. */
+html:not(.has-scripts) :is([data-try], [data-tool], [data-print], .try, .tools, .controls, .case-demo) { display: none; }
+
+/* Header and footer -------------------------------------------------------- */
+
+.site-header { position: absolute; inset: 0 0 auto; z-index: 3; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 2rem; padding: 1.4rem var(--edge); font: 500 1.125rem/1.4 var(--label); }
+.admin-bar .site-header { top: var(--wp-admin--admin-bar--height, 0); }
+.site-header > * { margin-block: 0; }
+.site-header a { display: inline-block; padding: 0.6rem 0; color: var(--ink); text-decoration: none; text-shadow: 0 0 0.3em var(--paper), 0 0 0.3em var(--paper), 0 0 0.6em var(--paper); } /* Keeps pencil lines away from the words. */
+.site-header a:hover { text-decoration: underline var(--gold) 2px; }
+.site-header .wp-block-site-title { font: inherit; }
+.site-header .wp-block-navigation { font: inherit; gap: clamp(1rem, 3vw, 2.25rem); }
+
+.site-footer { padding: 3rem var(--edge) 6rem; color: var(--stone); font: 400 1.125rem/1.4 var(--label); }
+.site-footer p { margin: 0; }
+
+/* Titles that fill with paint ----------------------------------------------- */
+
+.painted { position: relative; display: inline-block; margin: 0; color: var(--ink); font: 320 clamp(3.5rem, 8.8vw, 9rem)/0.92 var(--label); letter-spacing: -0.022em; transition: --soak 4.2s cubic-bezier(0.2, 0.55, 0.35, 1); }
+.painted::after {
+	--m: calc(var(--soak) - 14%);
+	content: attr(data-text) / "";
+	position: absolute;
+	inset: 0 0 -0.32em;
+	background: var(--swatch) 0 0 / 11em auto;
+	-webkit-background-clip: text;
+	background-clip: text;
+	color: transparent;
+	pointer-events: none;
+	mask: radial-gradient(circle at 12% 70%, #000 var(--m), #0000 var(--soak)), radial-gradient(circle at 78% 22%, #000 calc(var(--m) * 0.7), #0000 calc(var(--soak) * 0.76)), radial-gradient(circle at 52% 105%, #000 calc(var(--m) * 0.5), #0000 calc(var(--soak) * 0.62));
+}
+.painted.is-soaked, html:not(.has-scripts) .painted { --soak: 165%; }
+.painted a { color: inherit; text-decoration: none; }
+.painted a:hover { text-decoration: underline var(--gold) 3px; text-underline-offset: 0.14em; }
+
+/* Links and buttons under a title -------------------------------------------- */
+
+.links { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 1.8rem; margin: 1.3rem 0 0; font: 600 1.1875rem/1.4 var(--label); }
+.links > * { padding: 0.6rem 0; }
+.links > span { color: var(--stone); }
+.links button { min-height: 2.75rem; padding: 0.6rem 1.3rem; border: 0; border-radius: 1.1rem 0.8rem 1.3rem 0.7rem / 0.8rem 1.2rem 0.7rem 1.1rem; color: var(--paper); background: var(--swatch) 40% 30% / 30rem; }
+.links button:hover { background-position: 60% 80%; }
+.links .prompt { padding: 0.6rem 0; border-radius: 0; background: none; color: var(--pool); }
+.links .prompt kbd { padding: 0.15em 0.4em; border: 1.5px solid var(--mist); border-radius: 0.4rem 0.3rem 0.45rem 0.3rem; background: #fbfaf3b3; }
+.links .prompt:hover kbd { border-color: var(--pool); }
+
+/* Home ------------------------------------------------------------------------ */
+
+.hero { position: relative; box-sizing: border-box; height: 100svh; min-height: 40rem; max-height: 75rem; }
+.hero__words { position: relative; z-index: 1; box-sizing: border-box; max-width: 47rem; padding: clamp(6rem, 14svh, 9rem) var(--edge) 0; }
+.hero h1 { max-width: 5.2em; margin-left: -0.04em; }
+.hero__role { margin: 1.4rem 0 0; font: 500 1.1875rem/1.4 var(--label); }
+.hero__lead { margin: 1.8rem 0 0; max-width: 25ch; font-size: clamp(1.3rem, 1.75vw, 1.65rem); line-height: 1.4; }
+.hero__role + .hero__lead { margin-top: 0.6rem; }
+.hero__range { margin: 0.35rem 0 0; color: var(--stone); }
+.still { margin-top: clamp(1.2rem, 4.5svh, 3rem); color: var(--stone); font: 400 1.0625rem/1.45 var(--label); }
+.still p { margin: 0; }
+.still q { quotes: none; font-size: 1.6rem; color: var(--pool); }
+.still cite { margin-left: 0.5rem; font-style: normal; }
+
+.coffee { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: center; gap: clamp(1rem, 4vw, 4rem); box-sizing: border-box; max-width: 96rem; margin: auto; padding: clamp(3rem, 12vh, 9rem) var(--edge) clamp(2rem, 8vh, 6rem); }
+.coffee__words p { margin: 0 0 1.1em; max-width: 34ch; font-size: clamp(1.25rem, 1.7vw, 1.6rem); line-height: 1.5; }
+.coffee__words p + p { max-width: 42ch; color: var(--stone); font-size: 1.1875rem; }
+
+.chapter, .guitar { position: relative; display: grid; min-height: 100svh; }
+.chapter > *, .guitar > * { grid-area: 1 / 1; }
+.chapter__words, .guitar__words { position: relative; z-index: 1; box-sizing: border-box; width: min(33rem, 40vw); margin-left: var(--edge); padding: clamp(6rem, 24svh, 15rem) 0 6rem; }
+.chapter__line, .guitar__line { margin: 1.9rem 0 0; max-width: 26ch; font-size: 1.375rem; line-height: 1.45; }
+
+.contents { box-sizing: border-box; padding: clamp(4rem, 14vh, 9rem) var(--edge) clamp(3rem, 10vh, 7rem); }
+
+.try { scroll-margin-bottom: 5rem; margin: 1.6rem 0 0 -1.4rem; padding: 0.8rem 1.4rem 1rem; background: var(--paper); border-radius: 1.4rem; box-shadow: 0 0 1.4rem 1rem var(--paper); }
+
+/* Inner pages, set like a book -------------------------------------------------- */
+
+.leaf { box-sizing: border-box; width: 100%; padding: 2.5rem 1.25rem 7rem; font-size: 1.25rem; }
+.leaf .painted { max-width: 100%; margin-bottom: 2.6rem; font-size: clamp(3.5rem, 8vw, 7rem); }
+/* An inline title keeps its own width, so it is lined up with the text by hand. */
+.leaf.is-layout-constrained > .painted { display: block; width: fit-content; margin-inline: max(0px, (100% - var(--wp--style--global--content-size)) / 2) auto !important; max-width: min(100%, var(--wp--style--global--wide-size)); }
+.leaf .wp-block-post-title { margin: 0 0 1rem; color: var(--ink); font: 380 clamp(2.4rem, 5vw, 4rem)/1.04 var(--label); letter-spacing: -0.015em; text-wrap: balance; }
+.leaf .wp-block-post-date { margin-block: 0 2.5rem; color: var(--stone); font-family: var(--label); }
+.leaf .wp-block-post-content :is(h2, h3, h4):not(.demo__title) { margin: 2.4em 0 0.5em; }
+.leaf .wp-block-post-content > :first-child { margin-top: 0; }
+.leaf table { width: 100%; border-collapse: collapse; font: 400 1.0625rem/1.45 var(--label); }
+.leaf .wp-block-table { overflow-x: auto; }
+.leaf .wp-block-table thead { border: 0; }
+.leaf .wp-block-table :is(th, td) { padding: 0.6rem 1rem 0.6rem 0; border: 0; border-bottom: 1.5px solid var(--mist); text-align: left; vertical-align: top; }
+.leaf .wp-block-code { box-sizing: border-box; margin-block: 1.6rem; padding: 1rem 1.2rem; overflow-x: auto; border: 0; border-radius: 0.5rem; background: #dfe9ea; color: var(--ink); font: 0.95rem/1.5 var(--mono); }
+.leaf .wp-block-code code { font: inherit; white-space: pre; }
+.leaf .wp-block-quote { margin-block: 1.6rem; padding-left: 1.2rem; border-left: 3px solid var(--mist); }
+.leaf .wp-block-post-content img { max-width: 100%; height: auto; }
+.leaf .wp-block-post-content li + li { margin-top: 0.4em; }
+.is-layout-constrained > .case-demo { max-width: var(--wp--style--global--content-size); margin-block: 2.5rem; }
+
+.next { margin-top: 5rem; padding-top: 2rem; border-top: 1.5px solid var(--mist); }
+.next p { margin: 0; }
+.next__label { color: var(--stone); font: 500 1.125rem/1.4 var(--label); }
+.next__name { font: 340 clamp(2.4rem, 5vw, 3.6rem)/1.15 var(--label); letter-spacing: -0.015em; }
+.next__name a { color: var(--pool); text-decoration-thickness: 2px; text-underline-offset: 0.16em; }
+.next .links { margin-top: 1.2rem; }
+
+/* The CV: a heading for each job, its years under it, then what was done there. */
+.inner--cv .leaf .painted { margin-bottom: 1.4rem; }
+.leaf .cv-links { margin-top: 0.5rem; font: 500 1.125rem/1.4 var(--label); }
+.cv-links a { display: inline-block; margin-right: 1.4rem; }
+.inner--cv .leaf .wp-block-post-content h3 { margin: 1.8rem 0 0; }
+.leaf .cv-years { margin: 0.1rem 0 0.5rem; color: var(--stone); font: 500 1.0625rem/1.4 var(--label); }
+.inner--cv .leaf .wp-block-post-content :is(ul, .cv-years + p) { margin-top: 0; }
+.leaf .cv-rows { padding: 0; list-style: none; }
+.cv-rows strong { display: block; color: var(--pool); font: 600 1.125rem/1.5 var(--label); }
+.leaf .wp-block-post-content .cv-rows li + li { margin-top: 0.7em; }
+.inner--cv .links { margin: 0 0 1.6rem; }
+/* With room beside the text, dates and labels move into the margin and a pencil line joins the jobs, one painted drop each. */
+@media screen and (min-width: 68rem) {
+	.inner--cv { --aside: 13.4rem; --aside-left: calc(50% - var(--wp--style--global--content-size) / 2 - var(--aside)); }
+	.inner--cv :is(.leaf, .wp-block-post-content) { position: relative; }
+	.inner--cv .links { position: absolute; z-index: 1; left: var(--aside-left); margin: 0.1rem 0 0; }
+	.inner--cv .leaf .cv-years { position: absolute; left: var(--aside-left); width: calc(var(--aside) - 2.6rem); margin: -1.75rem 0 0 !important; text-align: right; white-space: nowrap; }
+	.inner--cv .leaf .wp-block-post-content h3, .cv-years + ul { position: relative; }
+	.inner--cv .leaf .wp-block-post-content h3::before { content: ""; position: absolute; z-index: 1; left: -1.95rem; top: 0.28em; width: 1.2rem; height: 1.2rem; border-radius: 58% 42% 55% 45% / 48% 56% 44% 52%; background: radial-gradient(circle at 42% 38%, #a9cdd3, #6fa6b2 55%, #2f6875 88%, #1c4f5c); box-shadow: 0 0 0 0.3rem var(--paper); }
+	.inner--cv .leaf .wp-block-post-content .cv-years + ul { margin-top: 0.5rem !important; }
+	.cv-years + ul::before { content: ""; position: absolute; left: -1.55rem; top: -1.4rem; bottom: -2.4rem; width: 6px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='6' height='160'%3E%3Cpath d='M3 0C4.5 20 1.8 36 3.2 58S1.6 96 3.4 118 2.4 146 3 160' fill='none' stroke='%2328343a' stroke-opacity='.5' stroke-width='1.3'/%3E%3C/svg%3E") repeat-y; }
+	.cv-years + ul:has(+ h2)::before { bottom: 0; mask: linear-gradient(#000 40%, transparent); }
+	.cv-rows li { display: grid; grid-template-columns: calc(var(--aside) - 2.6rem) 1fr; column-gap: 2.6rem; margin-left: calc(-1 * var(--aside)); }
+	.cv-rows strong { padding-top: 0.12em; text-align: right; }
+}
+.leaf.is-layout-constrained > .links:last-child { margin-top: 2.6rem; }
+
+/* The contact form: lines of letter paper, like the demos' fields. */
+.leaf .wp-block-jetpack-contact-form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.3rem; padding: 0; }
+.leaf .wp-block-jetpack-contact-form > * { box-sizing: border-box; width: 100%; margin: 0; }
+.leaf .wp-block-jetpack-contact-form > .wp-block-button { width: auto; justify-self: start; }
+.leaf .contact-form label { margin: 0 0 0.35rem; color: var(--ink); font: 600 1.0625rem/1.4 var(--label); }
+.leaf .contact-form label > span { color: var(--stone); font-weight: 400; opacity: 1; }
+.leaf .contact-form :is(input:is([type="text"], [type="email"]), textarea) { box-sizing: border-box; width: 100%; padding: 0.75rem 1rem; border: 1.5px solid #8aa5ae; border-radius: 0.5rem 0.9rem 0.6rem 1.1rem; background: var(--sheet); color: var(--ink); font: 400 1.1875rem/1.45 var(--read); }
+.leaf .contact-form textarea { min-height: 10rem; resize: vertical; }
+.leaf .contact-form :is(input, textarea):focus-visible { outline: 3px solid var(--pool); outline-offset: 3px; box-shadow: 0 0 0 3px var(--gold); }
+.leaf .contact-form button[type="submit"], .leaf .links [data-print] { min-height: 2.75rem; padding: 0.65rem 1.5rem; border: 0; border-radius: 1.1rem 0.8rem 1.3rem 0.7rem / 0.8rem 1.2rem 0.7rem 1.1rem; background: var(--pool); color: var(--paper); font: 600 1.1875rem/1.4 var(--label); }
+.leaf .contact-form button[type="submit"]:hover, .leaf .links [data-print]:hover { background: var(--ink); }
+
+.leaf .contact-form__error:not([hidden]) { padding: 0.9rem 1.2rem; border-radius: 0.5rem 0.9rem 0.6rem 1.1rem; background: #f3cdbf; color: var(--ink); font: 500 1.0625rem/1.45 var(--label); }
+.leaf .contact-form__error a { color: inherit; }
+
+/* Writing, as a contents page */
+.leaf--wide { max-width: calc(58rem + 2 * var(--edge)); margin-inline: auto; padding-inline: var(--edge); }
+.entries { max-width: 58rem; }
+:is(.contents, .leaf--wide) > .painted { margin-bottom: 1rem; }
+.entries .wp-block-post-template { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; }
+.entries li { display: flex; align-items: baseline; justify-content: space-between; gap: 0.25rem 2.5rem; margin: 0; padding: 0.9rem 0; border-bottom: 1.5px solid var(--mist); }
+.entries .wp-block-post-title { max-width: 30em; margin: 0; font: 450 clamp(1.3rem, 2vw, 1.65rem)/1.25 var(--label); letter-spacing: 0; text-wrap: pretty; }
+.entries .wp-block-post-title a { color: var(--pool); text-decoration: none; }
+.entries .wp-block-post-title a:hover { text-decoration: underline var(--gold) 2px; }
+.entries .wp-block-post-date { flex: none; margin: 0; color: var(--stone); font-family: var(--label); }
+.entries .wp-block-query-pagination { margin-top: 2rem; font: 600 1.1875rem/1.4 var(--label); }
+
+/* Work: the projects stand along the river, each across from its animal. */
+.walk { margin: 0; padding: 0; list-style: none; }
+.walk .painted { margin: 0; font-size: clamp(3.2rem, 6vw, 6rem); }
+.walk__line { margin: 1.25rem 0 0; max-width: 24ch; font-size: 1.375rem; line-height: 1.4; }
+.walk__tags { display: flex; flex-wrap: wrap; gap: 0.2rem 1rem; margin: 0.6rem 0 0; color: var(--stone); font: 500 1.0625rem/1.4 var(--label); }
+
+/* Demos ------------------------------------------------------------------------- */
+
+.demo { font: 400 1.125rem/1.5 var(--read); }
+.demo p { margin: 0 0 0.8em; }
+.demo__title { margin: 0 0 0.35em; color: var(--pool); font: 550 1.5rem/1.25 var(--label); }
+.demo__tool { position: relative; min-width: 0; margin: 1.2rem 0; }
+.demo .demo__truth { margin: 1.4rem 0 0; color: var(--stone); font: 400 1.0625rem/1.45 var(--label); }
+.demo label, .demo .clip__label, .demo .rules__label { margin: 0; font: 600 1.0625rem/1.4 var(--label); }
+:is(.demo__chips, .clip, .draft__actions) button { min-height: 2.75rem; padding: 0.55rem 1rem; border: 2px solid var(--pool); border-radius: 0.9rem 0.6rem 1rem 0.5rem; background: none; color: var(--pool); font: 600 1.0625rem/1.3 var(--label); }
+:is(.demo__chips, .clip, .draft__actions) button:hover { background: var(--pool); color: var(--paper); }
+
+.demo textarea { display: block; box-sizing: border-box; width: 100%; margin-top: 0.4rem; padding: 0.9rem 1.1rem; border: 1.5px solid #8aa5ae; border-radius: 0.5rem 0.9rem 0.6rem 1.1rem; background: var(--sheet); color: var(--ink); font: 400 clamp(1.25rem, 2vw, 1.5rem)/1.4 var(--read); resize: none; }
+.demo .demo__chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.8rem 0 0; }
+.demo__chips span { font-weight: 400; }
+.states { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; margin: 1.2rem 0 0; padding: 0; list-style: none; font: 400 1.0625rem/1.4 var(--label); }
+.states li { flex: 1 1 6rem; margin: 0 !important; padding: 0.35rem 0; border-top: 3px solid var(--mist); color: var(--stone); }
+.states li.is-on { border-color: var(--pool); color: var(--pool); font-weight: 700; }
+
+/* A trail sign on a board. A swipe over it still scrolls the page. */
+.sign { position: relative; margin: 0 0 1.2rem; padding: 1.6rem 1.8rem 1.4rem; border-radius: 0.5rem 0.9rem 0.6rem 1.1rem; background: #e6d9bd; box-shadow: inset 0 0 0 2px #7a5c4177, inset 0 0 26px #b98a5b55; color: #3b2c22; font: 500 1.375rem/1.5 var(--label); cursor: crosshair; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.demo .sign p { width: fit-content; margin: 0; }
+.sign p:first-child { font-size: 1.9rem; }
+.box { position: absolute; box-sizing: border-box; border: 2px solid var(--pool); background: #b9cfd6b0; mix-blend-mode: multiply; pointer-events: none; }
+.clip { padding-left: 1.1rem; border-left: 3px solid var(--mist); }
+.clip pre { min-height: 1.6em; margin: 0.2rem 0 0.8rem; font: inherit; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+/* A terminal on paper: the tab is a wash of color, the rest is ink. */
+.term { overflow: hidden; border: 1.5px solid #8aa5ae; border-radius: 0.5rem 0.9rem 0.6rem 1.1rem; background: var(--sheet); font: 400 1rem/1.5 var(--mono); }
+.demo .term__tab { width: fit-content; min-width: 7rem; margin: 0; padding: 0.35rem 1rem; border-radius: 0 0 0.8rem 0; background: var(--tab, #d5e2e5); font-weight: 600; }
+.term__log { min-height: 1.5rem; padding: 0.7rem 1rem 0; color: var(--stone); }
+.demo .term__log p { margin: 0; overflow-wrap: anywhere; }
+.demo .term__line { display: flex; gap: 0.625rem; padding: 0.4rem 1rem; font: inherit; }
+.term__line span { color: var(--pool); font-weight: 700; }
+.term__line input { flex: 1; min-width: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; caret-color: var(--pool); }
+.term__line input:focus-visible { outline: none; box-shadow: none; }
+.term:has(input:focus-visible) { outline: 3px solid var(--pool); outline-offset: 3px; box-shadow: 0 0 0 3px var(--gold); }
+.term__list { min-height: 13rem; margin: 0; padding: 0 0 0.6rem; list-style: none; }
+.term__list li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 1rem; margin: 0 !important; padding: 0.3rem 1rem; cursor: pointer; }
+.term__list li[aria-selected="true"] { background: #d5e2e5; }
+.term__list span { overflow-wrap: anywhere; }
+.term__list small { color: var(--stone); font-size: 0.9rem; }
+.term__list li[aria-selected="true"] small { color: var(--ink); }
+.term__list mark { background: none; color: var(--pool); font-weight: 700; text-decoration: underline var(--gold) 2px; text-underline-offset: 0.2em; }
+
+/* A sheet of letter paper. What gets the draft rejected has a red wash over it. */
+.draft { padding: 1.2rem 1.4rem 1.3rem; border-radius: 3px 5px 2px 6px; background: var(--sheet); box-shadow: 0 1px 0 #0002, 0 5px 14px #1c4f5c26; }
+.demo .draft__text { min-height: 6.6em; font: 400 1.25rem/1.5 var(--read); }
+.draft__text mark { padding: 0.05em 0.1em; border-radius: 0.3em 0.5em 0.4em 0.6em; background: #f3cdbf; color: inherit; }
+.demo .draft__actions { display: flex; gap: 0.5rem; margin: 1rem 0 0; }
+.rules { margin-top: 1.4rem; padding-left: 1.1rem; border-left: 3px solid var(--mist); }
+.rules ul { min-height: 4.6rem; margin: 0.3rem 0 0; padding: 0 0 0 1.1rem; }
+.rules li { margin: 0 !important; }
+
+/* Lists of suggestions, shared by the demos and the tools */
+.picks { margin: 0; padding: 0.3rem; border-radius: 0.6rem 0.9rem 0.7rem 1rem; list-style: none; background: var(--sheet); color: var(--ink); font: 500 1.0625rem/1.3 var(--label); }
+.picks li { display: flex; align-items: center; gap: 0.75rem; margin: 0 !important; padding: 0.4rem 0.75rem; border-radius: 0.5rem; cursor: pointer; }
+.picks li[aria-selected="true"] { background: var(--pool); color: var(--paper); }
+.picks b { min-width: 1.75rem; font-size: 1.375rem; font-weight: 400; white-space: nowrap; }
+.picks .listbox__none { cursor: default; }
+.picks--float { position: absolute; z-index: 5; box-sizing: border-box; width: min(18rem, 100%); max-height: 15rem; overflow: auto; box-shadow: 0 0 0 1.5px #8aa5ae, 0 6px 20px #1c4f5c3d; }
+
+/* Tools, always within reach -------------------------------------------------------- */
+
+.tools { position: fixed; left: 1rem; bottom: 1rem; z-index: 4; font: 600 1.0625rem/1.2 var(--label); color: var(--pool); }
+.tools__row { display: flex; border-radius: 1.2rem 0.9rem 1.3rem 0.8rem; background: #eef3f3f7; box-shadow: 0 2px 14px #1c4f5c2e; }
+.tools button { min-height: 2.75rem; padding: 0.5rem 0.9rem; border: 0; border-radius: 1.2rem 0.9rem 1.3rem 0.8rem; background: none; }
+.tools button:hover { text-decoration: underline var(--gold) 3px; text-underline-offset: 0.3em; }
+.tools button[aria-pressed="true"] { background: var(--pool); color: var(--paper); }
+.tools kbd { margin-right: 0.15rem; color: var(--stone); font: 700 1em var(--label); }
+.tools .tools__open { display: none; }
+
+.toast { position: fixed; z-index: 90; inset: auto auto 4.75rem 50%; box-sizing: border-box; width: max-content; max-width: min(34rem, calc(100vw - 2rem)); padding: 0.75rem 1.1rem; border-radius: 3px 5px 2px 6px; background: var(--sheet); box-shadow: 0 1px 0 #0002, 0 6px 20px #1c4f5c3d; color: var(--ink); font: 500 1.0625rem/1.35 var(--label); white-space: pre-line; opacity: 0; visibility: hidden; transform: translate(-50%, 0.5rem); transition: opacity 0.16s, transform 0.16s, visibility 0.16s; }
+.toast.is-on { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+
+.pop { position: fixed; z-index: 80; left: 1rem; bottom: 4.6rem; width: min(24rem, calc(100vw - 2rem)); border-radius: 0.6rem 1rem 0.7rem 1.2rem; background: var(--sheet); color: var(--ink); box-shadow: 0 0 0 1.5px #8aa5ae, 0 8px 30px #1c4f5c40; font-family: var(--label); }
+:is(.pop, .switcher) label { display: block; padding: 0.7rem 1rem 0; color: var(--stone); font: 500 1.0625rem/1.35 var(--label); }
+:is(.pop, .switcher) input { box-sizing: border-box; width: 100%; padding: 0.4rem 1rem 0.7rem; border: 0; background: none; color: var(--ink); font: 450 1.6rem/1.3 var(--label); }
+:is(.pop, .switcher) input:focus-visible { outline: none; box-shadow: inset 0 -3px 0 var(--gold); }
+.pop .picks { min-height: 3rem; background: none; }
+.pop__switch { width: 100%; min-height: 2.75rem; padding: 0.6rem 1rem; border: 0; border-top: 1.5px solid var(--mist); background: none; color: var(--pool); font: 600 1.0625rem/1.3 var(--label); text-align: left; }
+.pop__switch:hover { text-decoration: underline var(--gold) 3px; text-underline-offset: 0.3em; }
+.pop__switch:focus-visible { outline-offset: -4px; box-shadow: none; }
+
+.burst { position: fixed; z-index: 95; left: 0; top: 0; pointer-events: none; font-size: 2.75rem; line-height: 1; white-space: nowrap; will-change: transform; }
+
+.switcher { box-sizing: border-box; width: min(40rem, calc(100vw - 1.5rem)); max-height: min(34rem, calc(100svh - 6rem)); margin: 12svh auto auto; padding: 0; overflow: hidden; border: 0; border-radius: 0.6rem 1rem 0.7rem 1.2rem; background: var(--sheet); color: var(--ink); box-shadow: 0 0 0 1.5px #8aa5ae, 0 10px 40px #1c4f5c59; font: 400 1.125rem/1.35 var(--label); }
+.switcher::backdrop { background: #dfe9eacc; }
+.switcher ul { max-height: min(27rem, calc(100svh - 13rem)); margin: 0; padding: 0.4rem 0.4rem 0.5rem; overflow: auto; list-style: none; }
+.switcher li a { display: grid; grid-template-columns: minmax(0, auto) 1fr; gap: 0 1rem; align-items: baseline; padding: 0.5rem 0.65rem; border-radius: 0.5rem; color: inherit; text-decoration: none; }
+.switcher li a > span:first-child { font-weight: 600; font-size: 1.3rem; }
+.switcher li small { color: var(--stone); font-size: 1.0625rem; }
+.switcher li[aria-selected="true"] a { background: var(--pool); color: var(--paper); }
+.switcher li[aria-selected="true"] small { color: inherit; }
+.switcher mark { background: none; color: inherit; text-decoration: underline var(--gold) 3px; text-underline-offset: 0.18em; }
+.switcher .listbox__none { padding: 0.5rem 0.65rem 0.75rem; }
+
+.shutter { position: fixed; inset: 0; z-index: 100; overflow: hidden; background: #1c4f5c38; cursor: crosshair; touch-action: none; }
+.shutter.is-dragging { background: none; }
+.shutter__bar { position: absolute; inset: 1rem auto auto 50%; display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.75rem; box-sizing: border-box; width: max-content; max-width: calc(100vw - 2rem); padding: 0.6rem 0.75rem 0.6rem 1.1rem; border-radius: 0.6rem 1rem 0.7rem 1.2rem; background: var(--sheet); box-shadow: 0 6px 20px #1c4f5c3d; color: var(--ink); font: 600 1.0625rem/1.3 var(--label); transform: translateX(-50%); }
+.shutter__bar p { margin: 0; }
+.shutter__bar button { min-height: 2.75rem; padding: 0.4rem 0.9rem; border: 0; border-radius: 0.9rem 0.6rem 1rem 0.5rem; background: var(--pool); color: var(--paper); }
+.shutter__bar button:hover { background: var(--ink); }
+.shutter .box { position: fixed; background: none; box-shadow: 0 0 0 200vmax #1c4f5c59; mix-blend-mode: normal; }
+
+[data-robot].is-typing { opacity: 0.85; }
+
+/* Smaller screens -------------------------------------------------------------------- */
+
+@media (min-width: 52.01rem) {
+	.inner--walk { display: grid; grid-template-columns: minmax(0, 1fr); }
+	.inner--walk > .page-art { grid-area: 2 / 1; }
+	.leaf--walk { display: contents; }
+	.leaf--walk > .painted { grid-area: 1 / 1; justify-self: start; margin: 7rem var(--edge) 0; }
+	.walk { grid-area: 2 / 1; position: relative; z-index: 1; aspect-ratio: 3 / 4; pointer-events: none; } /* The shape of the picture behind it. */
+	.walk__stop { position: absolute; left: 54%; width: 38%; transform: translateY(-50%); pointer-events: auto; }
+	.walk__stop:nth-child(even) { left: var(--edge); }
+	/* The clear places on the paper, from the top of the picture. */
+	.walk__stop:nth-child(1) { top: 14%; }
+	.walk__stop:nth-child(2) { top: 38%; }
+	.walk__stop:nth-child(3) { top: 62%; }
+	.walk__stop:nth-child(4) { top: 86%; }
+}
+/* Out of the way while reading down; back when scrolling up or using the keyboard. */
+@media (max-width: 70rem) {
+	.tools { transition: translate 0.35s, opacity 0.35s, visibility 0.35s; }
+	.is-reading .tools:not(:focus-within, .is-open) { translate: 0 5rem; opacity: 0; }
+}
+@media (max-width: 52rem) {
+	.painted { font-size: clamp(3.4rem, 17vw, 6rem); }
+	.site-header { column-gap: 1rem; }
+	.hero { height: auto; min-height: 100svh; max-height: none; padding-bottom: 24rem; }
+	.hero__words { padding-top: 6rem; }
+	.hero__lead { margin-top: 1.2rem; }
+	.links { margin-top: 0.8rem; }
+	.still { margin-top: 0.8rem; }
+	.coffee { grid-template-columns: minmax(0, 1fr); }
+	.chapter, .guitar { display: block; }
+	.chapter__words, .guitar__words { width: auto; margin: 0; padding: 1.5rem var(--edge) 4rem; }
+	.try { background: none; box-shadow: none; } /* Nothing is painted behind it here, so it needs no paper of its own. */
+	.walk { display: grid; gap: 3.5rem; }
+
+	.tools__open, .tools .tools__open { display: block; min-width: 2.75rem; background: #eef3f3e6; box-shadow: 0 2px 14px #1c4f5c2e; }
+	.tools__row { position: absolute; left: 0; bottom: 3.25rem; flex-direction: column; min-width: 11rem; padding: 0.3rem; background: var(--sheet); visibility: hidden; opacity: 0; }
+	.tools.is-open .tools__row { visibility: visible; opacity: 1; }
+	.tools__row button { text-align: left; }
+	.pop { top: 1rem; bottom: auto; } /* Clear of the phone's keyboard. */
+}
+@media (max-width: 40rem) {
+	.entries li { flex-direction: column; }
+	.switcher li a { grid-template-columns: minmax(0, 1fr); }
+	.sign { padding: 1.3rem 1.2rem 1.2rem; font-size: 1.25rem; }
+	.rules ul, .term__list { min-height: 0; }
+}
+/* The menu takes a second line here, so the first screen starts lower. */
+@media (max-width: 22.4rem) { .hero__words { padding-top: 9rem; } }
+@media (hover: none) { .tools kbd { display: none; } }
+@media (prefers-reduced-motion: reduce) { .painted, .toast, .tools { transition: none; } }
+
+/* On paper, and in a saved PDF: the words and nothing else --------------------------- */
+
+@page { margin: 14mm 18mm; }
+@media print {
+	html, body { background: none; }
+	body { color: #000; font-size: 10.5pt; line-height: 1.45; }
+	.site-header, .site-footer, .page-art, .scene, .tools, .controls, .flood, .toast, .try, .still, .case-demo, .next, .contact-form, [data-print], [data-try], .prompt, .inner--cv .links { display: none !important; }
+	.wp-site-blocks { display: block; min-height: 0; }
+	.hero, .chapter, .guitar, .coffee { display: block; height: auto; min-height: 0; max-height: none; padding: 0; }
+	:is(.hero__words, .chapter__words, .guitar__words) { width: auto; max-width: none; margin: 0; padding: 0 0 8mm; }
+	.leaf { padding: 0; font-size: 10.5pt; }
+	.leaf.is-layout-constrained > *, .leaf .wp-block-post-content > * { max-width: none !important; margin-inline: 0 !important; }
+	/* Without a position of its own the title stays first in the text of a PDF, where software reads it. */
+	.painted, .leaf .painted, .leaf .wp-block-post-title { position: static; margin: 0 0 2mm; color: #000; font-size: 26pt; line-height: 1.1; }
+	.leaf.is-layout-constrained > .painted { margin-inline: 0 !important; }
+	.painted::after { content: none; }
+	.leaf .wp-block-post-content :is(h2, h3, h4) { color: #000; break-after: avoid; }
+	.leaf .wp-block-post-content h2:not(.demo__title) { margin: 6mm 0 1.5mm; padding-bottom: 1mm; border-bottom: 0.5pt solid #888; font-size: 14pt; }
+	.leaf .wp-block-post-content h3:not(.demo__title) { margin: 3.5mm 0 0; font-size: 11.5pt; font-weight: 600; }
+	.leaf .cv-links, .leaf .cv-years { color: #333; font-size: 10.5pt; }
+	.leaf .cv-years { margin: 0 0 1mm; break-after: avoid; }
+	.leaf :is(p, ul) { margin-block: 0 2mm; }
+	.leaf li { break-inside: avoid; }
+	.cv-rows li { display: grid; grid-template-columns: 34mm 1fr; }
+	.cv-rows strong { color: #000; font-size: 10pt; line-height: 1.4; }
+	/* A CV of this length fits one page. */
+	.inner--cv .leaf { font-size: 10pt; line-height: 1.38; }
+	.inner--cv .leaf .painted { margin-bottom: 1mm; }
+	.inner--cv .leaf .wp-block-post-content h2 { margin: 4.4mm 0 1.4mm; padding-bottom: 0.6mm; font-size: 13pt; }
+	.inner--cv .leaf .wp-block-post-content h3 { margin-top: 2.4mm; font-size: 11pt; }
+	.inner--cv .leaf :is(.cv-links, .cv-years) { font-size: 10pt; }
+	.inner--cv .leaf .wp-block-post-content :is(li + li, .cv-rows li + li) { margin-top: 0.4mm; }
+	.leaf .wp-block-post-content li + li { margin-top: 0.5mm; }
+	a { color: #000 !important; text-decoration: none !important; }
+}
