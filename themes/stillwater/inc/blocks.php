@@ -352,7 +352,7 @@ add_action(
 			'stillwater_render_hero',
 			array(
 				'name'       => $text( 'Gustavo Hilario' ),
-				'role'       => $text( 'Happiness Engineer at Automattic' ),
+				'role'       => $text( 'Self-taught developer, Happiness Engineer at Automattic' ),
 				'lead'       => $text( STILLWATER_LEAD ),
 				'range'      => $text( STILLWATER_RANGE ),
 				'cvUrl'      => $text( '/cv/' ),

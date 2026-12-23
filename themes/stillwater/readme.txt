@@ -3,7 +3,7 @@ Contributors: gustavohilario
 Requires at least: 7.0
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 1.2.2
+Stable tag: 1.2.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Tags: blog, portfolio, full-site-editing
@@ -43,6 +43,13 @@ Make a page with the address `cv` and a heading with the anchor `experience`. Ad
 Return the address of the sound file from the `stillwater_guitar` filter.
 
 == Changelog ==
+
+= 1.2.4 =
+* Printing leaves out anything a host or plugin adds around the page.
+
+= 1.2.3 =
+* The first screen says self-taught developer beside the job title.
+* A longer CV still prints on one A4 page.
 
 = 1.2.2 =
 * Page data is read only from the theme's own script tags, so text in a post cannot replace it.
