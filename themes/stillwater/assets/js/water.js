@@ -49,6 +49,16 @@ void main(){
  vec3 T=exp(-d);float pen=texture(P,q).r;pen=1.-(1.-pen)*edge;T*=pen;
  float a=1.-min(T.r,min(T.g,T.b));o=vec4(max(PAPER*(T-(1.-a)),0.),a);}`;
 
+const quiet = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let bySoftware;
+/** Whether there is no graphics card to draw with, or no WebGL2 at all. Asked once, on a canvas of its own, for the same card as the painting. A name nobody knows counts as a real card. */
+export const software = () => (bySoftware ??= (() => {
+  const gl = document.createElement('canvas').getContext('webgl2', { antialias: false, powerPreference: 'high-performance', failIfMajorPerformanceCaveat: true }); if (!gl) return true;
+  // Some browsers hide the name behind this one. The others answer at once, and Firefox warns about the extension.
+  let name = gl.getParameter(gl.RENDERER); const x = name === 'WebKit WebGL' && gl.getExtension('WEBGL_debug_renderer_info'); if (x) name = gl.getParameter(x.UNMASKED_RENDERER_WEBGL);
+  gl.getExtension('WEBGL_lose_context')?.loseContext(); return /swiftshader|llvmpipe|softpipe|software|basic render|gdi generic/i.test(name);
+})());
+
 /** The next picture the screen shows. A page that is made ahead of time shows none yet, so there it is only a short break. */
 export const nextFrame = () => new Promise((r) => (!document.prerendering ? requestAnimationFrame(r) : window.scheduler ? scheduler.postTask(r, { priority: 'background' }) : setTimeout(r)));
 let noiseTile, hurry = false;
@@ -106,12 +116,15 @@ export class Water {
   }
   /** The finished picture shows in place of the canvas. */
   still() { this.canvas.classList.add('is-still'); }
+  /** The finished picture stays for good. The words can still change their lines when the fonts arrive, and some pictures start where the words end. */
+  stay() { this.broken = true; this.gl = null; this.finish(); this.still(); document.fonts.ready.then(() => this.fit()); return false; }
   /** Whatever was wet has dried by the time anyone comes back. */
   dry() { if (this.steps > 420 || this.pale === 1) this.finish(); }
   pictures() { return Promise.all(this.art.map(load)); }
   /** Brings the canvas to life. Without graphics support the finished picture stays, so a failure here is not an error for the page. */
-  wake() { return (this.waking ??= this.start().catch((e) => { this.broken = true; this.gl = null; this.finish(); this.still(); console.warn('This picture stays still.', e.message); return false; }).then((ok) => { this.waking = null; this.met(ok); return ok; })); }
+  wake() { return (this.waking ??= this.start().catch((e) => { console.warn('This picture stays still.', e.message); return this.stay(); }).then((ok) => { this.waking = null; this.met(ok); return ok; })); }
   async start() {
+    if (quiet || software()) return this.stay(); // Expected, so nothing is fetched and nothing is said.
     if (this.used) { const fresh = this.canvas.cloneNode(); this.canvas.replaceWith(fresh); this.canvas = fresh; this.watch(); } this.used = true; if (this.painted) this.canvas.classList.add('is-still');
     const images = await this.pictures(), map = images[3]; this.ratio = images[0].width / images[0].height; this.w = map.width; this.h = map.height;
     if (!this.map) { const c = document.createElement('canvas'); c.width = this.w; c.height = this.h; const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(map, 0, 0); this.map = x.getImageData(0, 0, this.w, this.h).data; }
