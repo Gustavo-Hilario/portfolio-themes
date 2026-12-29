@@ -1,6 +1,6 @@
 // The page change: paint spreads from the click until it covers the page, then draws back to where the next picture is.
 // Two real pages share one change: the old page plays the spread, the new one opens covered and plays the drawing back.
-import { linked, noise, program, quad, texture } from 'stillwater/water';
+import { linked, noise, program, quad, software, texture } from 'stillwater/water';
 const FLOOD = `#version 300 es
 precision highp float;precision highp sampler2D;in vec2 v;out vec4 o;uniform sampler2D N;uniform vec2 size,from,to;uniform float a,b,t;
 void main(){vec2 p=vec2(v.x,1.-v.y)*size;vec2 g=p/760.+t*vec2(.014,-.022);
@@ -16,9 +16,9 @@ void main(){vec2 p=vec2(v.x,1.-v.y)*size;vec2 g=p/760.+t*vec2(.014,-.022);
 
 export class Flood {
   constructor(canvas) { Object.assign(this, { canvas, gl: null, from: [0, 0], to: [0, 0], a: 0, b: 0, t: 0 }); canvas.addEventListener('webglcontextlost', () => { this.gl = this.made = null; this.hide(); }); }
-  /** Gets the paint ready ahead of the first page change. Without WebGL2 pages simply change. */
+  /** Gets the paint ready ahead of the first page change. Without WebGL2 or a graphics card pages simply change. */
   prepare() {
-    return (this.made ??= (async () => { const gl = this.canvas.getContext('webgl2', { alpha: true, antialias: false }); if (!gl) return; quad(gl); this.p = await linked(gl, program(gl, FLOOD)); texture(gl, 0, { data: await noise(), w: 256, h: 256, repeat: true, mips: true }); if (gl.isContextLost()) return; this.gl = gl; this.size(); if (this.canvas.hidden) this.draw(); })().catch(() => (this.gl = null)));
+    return (this.made ??= (async () => { if (software()) return; const gl = this.canvas.getContext('webgl2', { alpha: true, antialias: false }); if (!gl) return; quad(gl); this.p = await linked(gl, program(gl, FLOOD)); texture(gl, 0, { data: await noise(), w: 256, h: 256, repeat: true, mips: true }); if (gl.isContextLost()) return; this.gl = gl; this.size(); if (this.canvas.hidden) this.draw(); })().catch(() => (this.gl = null)));
   }
   size() { const c = this.canvas, w = Math.round(innerWidth), h = Math.round(innerHeight); if (c.width !== w) c.width = w; if (c.height !== h) c.height = h; }
   draw() { const { gl, p } = this; if (!gl) return; gl.viewport(0, 0, this.canvas.width, this.canvas.height); gl.useProgram(p); gl.uniform1i(p.u('N'), 0); gl.uniform2f(p.u('size'), innerWidth, innerHeight); gl.uniform2fv(p.u('from'), this.from); gl.uniform2fv(p.u('to'), this.to); for (const k of ['a', 'b', 't']) gl.uniform1f(p.u(k), this[k]); gl.drawArrays(gl.TRIANGLES, 0, 3); }

@@ -3,7 +3,7 @@ Contributors: gustavohilario
 Requires at least: 7.0
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 1.2.4
+Stable tag: 1.2.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Tags: blog, portfolio, full-site-editing
@@ -43,6 +43,9 @@ Make a page with the address `cv` and a heading with the anchor `experience`. Ad
 Return the address of the sound file from the `stillwater_guitar` filter.
 
 == Changelog ==
+
+= 1.2.5 =
+* Without a graphics card, or for visitors who ask for less motion, the finished paintings show and nothing is painted live.
 
 = 1.2.4 =
 * Printing leaves out anything a host or plugin adds around the page.
