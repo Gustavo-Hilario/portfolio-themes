@@ -1,5 +1,5 @@
 // Puts the river together: stillness, paint, animals, page changes and sound.
-import { Water, nextFrame, rush } from 'stillwater/water';
+import { Water, nextFrame, rush, software } from 'stillwater/water';
 import { Flood } from 'stillwater/flood';
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], root = document.documentElement;
@@ -36,7 +36,7 @@ const plan = {
 const SPOTS = { llamemojis: [0.24, 0.13], textcap: [0.74, 0.37], devproj: [0.26, 0.62], ghostwriter: [0.74, 0.85] };
 const scenes = $$('.scene[data-scene]').map((box) => {
   const name = box.dataset.scene, plain = $('.plain', box), host = box.parentElement, own = (plan[name] ?? plan.bend)(!!box.closest('.page-art'));
-  const water = new Water(box, { ...own, ratio: plain.getAttribute('width') / plain.getAttribute('height') || 1.6615, art: ['1.webp', '2.webp', 'pencil.webp', 'map.png'].map((f) => `${data.scenes}${name}-${f}?ver=${data.version}`) });
+  const water = new Water(box, { ...own, ratio: +box.dataset.ratio || plain.getAttribute('width') / plain.getAttribute('height') || 1.6615, art: ['1.webp', '2.webp', 'pencil.webp', 'map.png'].map((f) => `${data.scenes}${name}-${f}?ver=${data.version}`) });
   return { name, box, host, water, share: 0, near: false, animals: [] };
 });
 const waters = Object.fromEntries(scenes.map((s) => [s.name, s.water])), animals = {}, allAnimals = () => Object.values(animals);
@@ -87,7 +87,7 @@ const arrange = async () => {
   arranging = false;
 };
 const arrangeSoon = () => { if (performance.now() - soon > 220) { soon = performance.now(); arrange(); setTimeout(arrange, 260); } };
-const bring = async (s) => { const ok = await s.water.wake(); if (quiet) s.water.finish(); populate(s); return ok; };
+const bring = async (s) => { const ok = await s.water.wake(); populate(s); return ok; };
 
 /** The animals come from their own file. Without it the river simply has none. */
 let kinds; const places = new Map(); const populate = async (s) => {
@@ -190,7 +190,8 @@ const start = async () => {
   let goal = null; try { goal = location.hash && $(`#${CSS.escape(decodeURIComponent(location.hash.slice(1)))}`); } catch {}
   const holds = goal && (scenes.find((s) => goal.contains(s.box)) ?? scenes.find((s) => s.host.contains(goal))), lead = holds || [...scenes].sort((a, b) => gapOf(a) - gapOf(b))[0], ahead = document.prerendering || travel.coming; let change;
   if (ahead) { rush(); recall(); if (dried.has(lead?.name)) lead.water.finish(); change = readyToTravel(); if (document.prerendering) await change; }
-  if (lead) await bring(lead); await awake; await nextFrame(); await change; if (travel.over && !landing) { flooding = true; tint(); await travel.over.catch(() => {}); if (!trip) settle(); }
+  if (lead) await bring(lead); if (holdButton && !quiet && software()) holdButton.hidden = true; // Nothing moves that could be held.
+  await awake; await nextFrame(); await change; if (travel.over && !landing) { flooding = true; tint(); await travel.over.catch(() => {}); if (!trip) settle(); }
   first = lead; if (!travel.arrived && lead?.name === 'hero' && lead.water.gl && !lead.water.painted && !quiet && gapOf(lead) <= 0) { born = performance.now(); lead.water.begun = true; lead.water.drop(...lead.water.focus, 26); }
   before = performance.now(); requestAnimationFrame(loop); open = true; await arrange(); if (!flooding) resume(); await populateAll();
   if (!ahead) (window.requestIdleCallback ?? setTimeout)(() => readyToTravel());

@@ -51,9 +51,9 @@ void main(){
 
 const quiet = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let bySoftware;
-/** Whether there is no graphics card to draw with, or no WebGL2 at all. Asked once, on a canvas of its own. A name nobody knows counts as a real card. */
+/** Whether there is no graphics card to draw with, or no WebGL2 at all. Asked once, on a canvas of its own, for the same card as the painting. A name nobody knows counts as a real card. */
 export const software = () => (bySoftware ??= (() => {
-  const gl = document.createElement('canvas').getContext('webgl2', { failIfMajorPerformanceCaveat: true }); if (!gl) return true;
+  const gl = document.createElement('canvas').getContext('webgl2', { antialias: false, powerPreference: 'high-performance', failIfMajorPerformanceCaveat: true }); if (!gl) return true;
   // Some browsers hide the name behind this one. The others answer at once, and Firefox warns about the extension.
   let name = gl.getParameter(gl.RENDERER); const x = name === 'WebKit WebGL' && gl.getExtension('WEBGL_debug_renderer_info'); if (x) name = gl.getParameter(x.UNMASKED_RENDERER_WEBGL);
   gl.getExtension('WEBGL_lose_context')?.loseContext(); return /swiftshader|llvmpipe|softpipe|software|basic render|gdi generic/i.test(name);
@@ -116,8 +116,8 @@ export class Water {
   }
   /** The finished picture shows in place of the canvas. */
   still() { this.canvas.classList.add('is-still'); }
-  /** The finished picture stays for good. */
-  stay() { this.broken = true; this.gl = null; this.finish(); this.still(); return false; }
+  /** The finished picture stays for good. The words can still change their lines when the fonts arrive, and some pictures start where the words end. */
+  stay() { this.broken = true; this.gl = null; this.finish(); this.still(); document.fonts.ready.then(() => this.fit()); return false; }
   /** Whatever was wet has dried by the time anyone comes back. */
   dry() { if (this.steps > 420 || this.pale === 1) this.finish(); }
   pictures() { return Promise.all(this.art.map(load)); }

@@ -89,8 +89,12 @@ function stillwater_scene( string $name, string $animal = '', string $extra = ''
 	}
 
 	list( $width, $height ) = stillwater_scene_size( $name );
+
+	// The live painting's pictures are larger, and rounding gives them a slightly different shape. The scripts place everything by that shape.
+	$art   = wp_getimagesize( get_theme_file_path( "assets/scenes/$name-1.webp" ) );
+	$ratio = $art ? $art[0] / $art[1] : $width / $height;
 	return sprintf(
-		'<div class="%1$s" data-scene="%2$s"%3$s><canvas class="water" aria-hidden="true"></canvas><img class="plain" src="%4$s" alt="" width="%5$d" height="%6$d" loading="%7$s" decoding="async">%8$s</div>',
+		'<div class="%1$s" data-scene="%2$s" data-ratio="%9$s"%3$s><canvas class="water" aria-hidden="true"></canvas><img class="plain" src="%4$s" alt="" width="%5$d" height="%6$d" loading="%7$s" decoding="async">%8$s</div>',
 		esc_attr( trim( "scene scene--$name $extra" ) ),
 		esc_attr( $name ),
 		1 === count( $animals ) ? sprintf( ' data-animal="%s"', esc_attr( (string) reset( $animals ) ) ) : '',
@@ -98,6 +102,7 @@ function stillwater_scene( string $name, string $animal = '', string $extra = ''
 		$width,
 		$height,
 		$loading,
-		$places
+		$places,
+		esc_attr( (string) $ratio )
 	);
 }
