@@ -56,6 +56,15 @@ function stillwater_project_url( WP_Post $project ): string {
 }
 
 /**
+ * Returns the address of a project's demo when it is a page of its own, from the project's `demo_url` field.
+ *
+ * @param WP_Post $project Project.
+ */
+function stillwater_project_demo_url( WP_Post $project ): string {
+	return trim( (string) get_post_meta( $project->ID, 'demo_url', true ) );
+}
+
+/**
  * Returns a project's tag names.
  *
  * @param WP_Post $project Project.
@@ -185,6 +194,7 @@ function stillwater_render_projects(): string {
 			$name  = stillwater_project_title( $project );
 			$demo  = stillwater_demo( $slug );
 			$panel = 'try-' . $slug;
+			$away  = $demo ? '' : stillwater_project_demo_url( $project );
 			?>
 			<section class="chapter" id="project-<?php echo esc_attr( $slug ); ?>" data-scope>
 				<?php echo stillwater_scene( stillwater_project_scene( $slug ), $slug ); ?>
@@ -194,6 +204,8 @@ function stillwater_render_projects(): string {
 					<p class="links">
 						<?php if ( $demo ) : ?>
 							<button type="button" data-try="<?php echo esc_attr( $name ); ?>" aria-expanded="false" aria-controls="<?php echo esc_attr( $panel ); ?>"><?php echo esc_html__( 'Try it', 'stillwater' ) . stillwater_quiet_name( $name ); ?></button>
+						<?php elseif ( $away ) : ?>
+							<a class="try-link" href="<?php echo esc_url( $away ); ?>"><?php echo esc_html__( 'Try it', 'stillwater' ) . stillwater_quiet_name( $name ); ?></a>
 						<?php endif; ?>
 						<?php if ( stillwater_has_case_study( $project ) ) : ?>
 							<a href="<?php echo esc_url( get_permalink( $project ) ); ?>"><?php echo esc_html__( 'How it was built', 'stillwater' ) . stillwater_quiet_name( $name ); ?></a>
@@ -211,7 +223,7 @@ function stillwater_render_projects(): string {
 }
 
 /**
- * Lists every project along the river.
+ * Lists every project: the first ones along the river, where the picture has room, and the others below it.
  */
 function stillwater_render_index(): string {
 	$projects = stillwater_projects();
@@ -219,9 +231,17 @@ function stillwater_render_index(): string {
 		return '<p>' . esc_html__( 'Nothing published yet.', 'stillwater' ) . '</p>';
 	}
 
+	$river = count( stillwater_animals() );
+	$lists = array_filter(
+		array(
+			'walk'            => array_slice( $projects, 0, $river ),
+			'walk walk--more' => array_slice( $projects, $river ),
+		)
+	);
 	ob_start();
 	?>
-	<ul <?php echo get_block_wrapper_attributes( array( 'class' => 'walk' ) ); ?>>
+	<?php foreach ( $lists as $class => $projects ) : ?>
+	<ul <?php echo get_block_wrapper_attributes( array( 'class' => $class ) ); ?>>
 		<?php foreach ( $projects as $project ) : ?>
 			<li class="walk__stop">
 				<?php echo stillwater_painted( stillwater_project_title( $project ), 'h2', stillwater_project_url( $project ) ); ?>
@@ -234,6 +254,7 @@ function stillwater_render_index(): string {
 			</li>
 		<?php endforeach; ?>
 	</ul>
+	<?php endforeach; ?>
 	<?php
 	return (string) ob_get_clean();
 }

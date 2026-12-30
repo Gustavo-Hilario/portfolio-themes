@@ -29,10 +29,14 @@ function stillwater_scene_size( string $name ): array {
  */
 function stillwater_project_scene( string $slug ): string {
 	return array(
-		'llamemojis'  => 'meadow',
-		'textcap'     => 'bend',
-		'devproj'     => 'pool',
-		'ghostwriter' => 'bough',
+		'llamemojis'         => 'meadow',
+		'textcap'            => 'bend',
+		'devproj'            => 'pool',
+		'ghostwriter'        => 'bough',
+		// No animal of their own: they borrow a drawing, never the one just above them on the home page.
+		'rats-finance'       => 'pool',
+		'life-dashboard'     => 'meadow',
+		'wedding-invitation' => 'bough',
 	)[ $slug ] ?? 'bend';
 }
 
