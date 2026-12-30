@@ -3,7 +3,7 @@ Contributors: gustavohilario
 Requires at least: 7.0
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 1.2.5
+Stable tag: 1.2.6
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Tags: blog, portfolio, full-site-editing
@@ -20,7 +20,7 @@ Every page is complete without scripts, and nothing moves for visitors who ask f
 
 == Requirements ==
 
-The Portfolio Projects plugin must be active. It adds the projects that the home page, the Work page and the project pages show. The theme has demos for four projects: llamemojis, textcap, devproj and ghostwriter.
+The Portfolio Projects plugin must be active. It adds the projects that the home page, the Work page and the project pages show. The theme has demos for four projects: llamemojis, textcap, devproj and ghostwriter. Any other project can link to a demo at its own address.
 
 == Installation ==
 
@@ -34,6 +34,10 @@ The Portfolio Projects plugin must be active. It adds the projects that the home
 
 They mark details that are still missing. Only people who can edit posts see them. Visitors see the page without them.
 
+= How do I link a project to its demo? =
+
+Set the project's `demo_url` field to the demo's address, for example with `wp post meta set 12 demo_url /demos/my-demo/`. The home page then shows a "Try it" link that opens it.
+
 = How do I show my CV? =
 
 Make a page with the address `cv` and a heading with the anchor `experience`. Add a level 3 heading for each job under it. Links to the CV appear for visitors once the page is published and one job is written. The page has a button that saves it as a PDF.
@@ -43,6 +47,10 @@ Make a page with the address `cv` and a heading with the anchor `experience`. Ad
 Return the address of the sound file from the `stillwater_guitar` filter.
 
 == Changelog ==
+
+= 1.2.6 =
+* The home page links a project to a demo at its own address.
+* The Work page has room for more than four projects.
 
 = 1.2.5 =
 * Without a graphics card, or for visitors who ask for less motion, the finished paintings show and nothing is painted live.
